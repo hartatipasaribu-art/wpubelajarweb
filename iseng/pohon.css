@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0b132b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.tree-container {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bintang */
+.star {
+  font-size: 48px;
+  color: #ffd700;
+  text-shadow:
+    0 0 15px #ffd700,
+    0 0 30px #ffaa00;
+  z-index: 10;
+  margin-bottom: -15px;
+  animation: glow 1.5s infinite alternate;
+}
+
+/* Bentuk Segitiga Daun */
+.tree-layer {
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #1b4332;
+}
+
+.top {
+  border-left-width: 60px;
+  border-right-width: 60px;
+  border-bottom-width: 90px;
+  border-bottom-color: #2d6a4f;
+  z-index: 3;
+}
+
+.middle {
+  border-left-width: 90px;
+  border-right-width: 90px;
+  border-bottom-width: 120px;
+  border-bottom-color: #1b4332;
+  margin-top: -35px;
+  z-index: 2;
+}
+
+.bottom {
+  border-left-width: 120px;
+  border-right-width: 120px;
+  border-bottom-width: 150px;
+  border-bottom-color: #081c15;
+  margin-top: -45px;
+  z-index: 1;
+}
+
+/* Batang Pohon */
+.trunk {
+  width: 45px;
+  height: 60px;
+  background-color: #5c4033;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Ornamen Lampu */
+.ornament {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  z-index: 5;
+  animation: blink 1.2s infinite alternate;
+}
+
+.o1 {
+  top: 85px;
+  left: 135px;
+  background: #ff4d4d;
+}
+.o2 {
+  top: 115px;
+  left: 160px;
+  background: #ffd166;
+  animation-delay: 0.3s;
+}
+.o3 {
+  top: 165px;
+  left: 115px;
+  background: #4cc9f0;
+  animation-delay: 0.6s;
+}
+.o4 {
+  top: 185px;
+  left: 170px;
+  background: #ff4d4d;
+  animation-delay: 0.2s;
+}
+.o5 {
+  top: 245px;
+  left: 95px;
+  background: #ffd166;
+  animation-delay: 0.5s;
+}
+.o6 {
+  top: 265px;
+  left: 190px;
+  background: #f72585;
+  animation-delay: 0.8s;
+}
+
+/* Animasi */
+@keyframes glow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 0.4;
+    box-shadow: none;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 10px #ffffff;
+  }
+}
