@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0e1a; /*langit malam*/
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/*kanvas kembang api*/
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Area Pemandangan Bawah */
+.scenery {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 250px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/*tanah bersalju*/
+.snow-ground {
+  position: absolute;
+  bottom: -20px;
+  left: -5%;
+  width: 110%;
+  height: 80px;
+  background: linear-gradient(to bottom, #ffffff, #d9e6f2);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -5px 20px rgba(255, 255, 255, 0.2);
+}
+
+/*rumah*/
+.house {
+  position: absolute;
+  bottom: 45px;
+  left: 20%;
+  width: 180px;
+  height: 120px;
+}
+
+/*dinding rumah*/
+.wall {
+  width: 100%;
+  height: 100%;
+  background-color: #5c3a21;
+  position: relative;
+  border: 3px;
+  box-shadow: inset 0 -10px 15px rgba (0, 0, 0, 0.4);
+}
+
+/* atap rumah*/
+.roof {
+  position: absolute;
+  top: -65px;
+  left: -15px;
+  width: 0;
+  height: 0;
+  border-left: 105px solid transparent;
+  border-right: 105px solid transparent;
+  border-bottom: 65px solid #3b2313;
+  z-index: 2;
+}
+
+/* tumpukan salju di atap*/
+.roof-snow {
+  position: absolute;
+  top: 0;
+  left: -105px;
+  width: 0;
+  height: 0;
+  border-left: 105px solid transparent;
+  border-right: 105px solid transparent;
+  border-bottom: 65px solid #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 80% 35%, 50% 50%, 20% 35%, 0 45%);
+}
+
+/*cerobong asap*/
+.chimney {
+  position: absolute;
+  top: -55px;
+  right: 30px;
+  width: 25px;
+  height: 45px;
+  background-color: #4a2e1b;
+  border-top: 6px solid #ffffff;
+  z-index: 1;
+}
+
+/*jendela dengan cahaya lampu*/
+.window {
+  position: absolute;
+  top: 25px;
+  width: 35px;
+  height: 35px;
+  background-color: #ffdd67;
+  border: 3px solid #3b2313;
+  box-shadow: 0 0 15px #ffaa00;
+}
+
+.window::before,
+.window::after {
+  content: "";
+  position: absolute;
+  background-color: #3b2313;
+}
+
+.window::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.window::after {
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+}
+
+.left-window {
+  left: 20px;
+}
+
+.right-window {
+  right: 20px;
+}
+
+/* Pintu Rumah */
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translatex(-50%);
+  width: 32px;
+  height: 55px;
+  background-color: #3b2313;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Pohon Cemara Bersalju */
+.tree {
+  position: absolute;
+  bottom: 50px;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 90px solid #143622;
+}
+
+.tree::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -35px;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 90px solid #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 50% 25%, 0 35%);
+}
+
+.tree-1 {
+  left: 10%;
+  transform: scale(0.8);
+}
+
+.tree-2 {
+  left: 42%;
+  transform: scale(1.1);
+}

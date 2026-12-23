@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1e272e;
+  overflow: hidden;
+}
+
+/* Kanvas Utama */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 550px;
+  background: linear-gradient(to bottom, #87ceeb 0%, #e0f7fa 70%);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Padang Rumput */
+.meadow {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(to bottom, #7cb342, #558b2f);
+  border-top-left-radius: 50% 25px;
+  border-top-right-radius: 50% 25px;
+  z-index: 1;
+}
+
+/* Awan */
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50px;
+  opacity: 0.85;
+  animation: floatCloud 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120px;
+  height: 40px;
+  top: 50px;
+  left: -150px;
+}
+.cloud-1::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 15px;
+}
+.cloud-1::after {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  left: 45px;
+}
+
+.cloud-2 {
+  width: 90px;
+  height: 30px;
+  top: 110px;
+  left: -120px;
+  animation-delay: 12s;
+  animation-duration: 32s;
+}
+.cloud-2::before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 10px;
+}
+.cloud-2::after {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 35px;
+}
+
+/* Karakter Yesus */
+.jesus-container {
+  position: absolute;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  z-index: 3;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.jesus-head {
+  transform-origin: 100px 125px;
+  animation: gentleNod 4s ease-in-out infinite;
+}
+
+.jesus-arm {
+  transform-origin: 62px 145px;
+  animation: waveHand 3.5s ease-in-out infinite;
+}
+
+/* Struktur Dasar Domba (CSS Murni) */
+.sheep {
+  position: absolute;
+  width: 65px;
+  height: 45px;
+  background: #fffdf9;
+  border-radius: 50%;
+  box-shadow:
+    -12px 5px 0 -2px #fffdf9,
+    12px 5px 0 -2px #fffdf9,
+    0 -8px 0 -2px #fffdf9,
+    0 8px 5px rgba(0, 0, 0, 0.15);
+  animation: sheepHop 2.2s ease-in-out infinite;
+}
+
+/* Kepala Domba */
+.sheep::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 26px;
+  background: #3e2723;
+  border-radius: 45%;
+  top: 8px;
+  left: -10px;
+  box-shadow: -3px -4px 0 -5px #3e2723; /* Telinga */
+}
+
+/* Kaki Domba */
+.sheep::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 16px;
+  background: #3e2723;
+  bottom: -10px;
+  left: 16px;
+  border-radius: 3px;
+  box-shadow: 24px 0 0 #3e2723; /* Kaki kedua */
+}
+
+/* Posisi & Variasi Gerak 11 Domba */
+/* Baris Belakang (z-index: 2) */
+.s1 {
+  bottom: 135px;
+  left: 8%;
+  z-index: 2;
+  transform: scale(0.85);
+  animation-delay: 0.1s;
+}
+.s2 {
+  bottom: 145px;
+  left: 21%;
+  z-index: 2;
+  transform: scale(0.8);
+  animation-delay: 0.7s;
+}
+.s3 {
+  bottom: 140px;
+  left: 34%;
+  z-index: 2;
+  transform: scale(0.85);
+  animation-delay: 1.3s;
+}
+.s4 {
+  bottom: 140px;
+  left: 60%;
+  z-index: 2;
+  transform: scale(0.85) scaleX(-1);
+  animation-delay: 0.4s;
+}
+.s5 {
+  bottom: 145px;
+  left: 73%;
+  z-index: 2;
+  transform: scale(0.8) scaleX(-1);
+  animation-delay: 1s;
+}
+.s6 {
+  bottom: 135px;
+  left: 85%;
+  z-index: 2;
+  transform: scale(0.85) scaleX(-1);
+  animation-delay: 1.6s;
+}
+
+/* Baris Depan (z-index: 4) */
+.s7 {
+  bottom: 80px;
+  left: 14%;
+  z-index: 4;
+  animation-delay: 0.5s;
+}
+.s8 {
+  bottom: 65px;
+  left: 29%;
+  z-index: 4;
+  animation-delay: 1.1s;
+}
+.s9 {
+  bottom: 55px;
+  left: 47%;
+  z-index: 4;
+  animation-delay: 0.2s;
+}
+.s10 {
+  bottom: 65px;
+  left: 65%;
+  z-index: 4;
+  transform: scaleX(-1);
+  animation-delay: 0.8s;
+}
+.s11 {
+  bottom: 80px;
+  left: 80%;
+  z-index: 4;
+  transform: scaleX(-1);
+  animation-delay: 1.4s;
+}
+
+/* Keyframes Animasi */
+@keyframes floatCloud {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(1150px);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+@keyframes gentleNod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes waveHand {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes sheepHop {
+  0%,
+  70%,
+  100% {
+    margin-bottom: 0;
+  }
+  85% {
+    margin-bottom: 14px;
+  }
+}
