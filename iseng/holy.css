@@ -104,7 +104,6 @@ body {
   z-index: 3;
   animation: breathe 4s ease-in-out infinite;
 }
-
 .jesus-head {
   transform-origin: 100px 125px;
   animation: gentleNod 4s ease-in-out infinite;
